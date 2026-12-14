@@ -1,6 +1,12 @@
--- Configure rust-analyzer
+-- configure rust-analyzer
 vim.lsp.config("rust_analyzer", {
   cmd = { "/home/jnja/.cargo/bin/rust-analyzer" },
+
+  -- for custom toolchains where rustup is confused...
+  cmd_env = {
+    RUSTUP_TOOLCHAIN = "nightly",
+  },
+
   filetypes = { "rust" },
   settings = {
     ["rust-analyzer"] = {
@@ -24,5 +30,5 @@ if has_cmp then
   vim.lsp.config["rust_analyzer"].capabilities = caps
 end
 
--- Enable it globally
+-- enable it globally
 vim.lsp.enable("rust_analyzer")
