@@ -12,6 +12,15 @@ uv tool install ty@latest
 cargo install --locked tree-sitter-cli
 ```
 
+## Toggling mousepad on gnome for convenience
+---
+```bash
+gsettings set org.gnome.desktop.peripherals.touchpad disabled
+```
+```bash
+gsettings set org.gnome.desktop.peripherals.touchpad enabled
+```
+
 ## Clearing caches
 ---
 ```bash
