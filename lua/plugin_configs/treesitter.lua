@@ -19,12 +19,18 @@ return function()
   local swap = require("nvim-treesitter-textobjects.swap")
 
   -- select
-  -- vim.keymap.set({"x", "o"}, "<leader>of", function()
-  --   select.select_textobject("@function.outer", "textobjects")
-  -- end)
-  -- vim.keymap.set({"x", "o"}, "<leader>if", function()
-  --  select.select_textobject("@function.inner", "textobjects")
-  --end)
+  vim.keymap.set({"n", "x", "o"}, "<leader>of", function()
+     select.select_textobject("@function.outer", "textobjects")
+   end)
+   vim.keymap.set({"n","x", "o"}, "<leader>if", function()
+    select.select_textobject("@function.inner", "textobjects")
+  end)
+  vim.keymap.set({"n", "x", "o"}, "<leader>oc", function()
+     select.select_textobject("@class.outer", "textobjects")
+   end)
+   vim.keymap.set({"n", "x", "o"}, "<leader>ic", function()
+    select.select_textobject("@class.inner", "textobjects")
+  end)
   -- ... Other select keybindings follow the same pattern
 
   -- move inner
