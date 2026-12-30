@@ -15,10 +15,10 @@ require("flash").setup({})
 require("neogit").setup({})
 require("lsp.rust")
 require("lsp.rust_fmt")
--- require("lsp.python")
+require("lsp.python")
 
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "*.rs" },
+  pattern = { "rust", "python" },
   callback = function() vim.treesitter.start() end,
 })
 vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
