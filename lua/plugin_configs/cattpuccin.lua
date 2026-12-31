@@ -9,8 +9,7 @@ return function()
     float = {
         transparent = true, -- enable transparent floating windows
         solid = false, -- use solid styling for floating windows, see |winborder|
-    },
-    term_colors = false, -- sets terminal colors (e.g. `g:terminal_color_0`)
+    }, term_colors = false, -- sets terminal colors (e.g. `g:terminal_color_0`)
     dim_inactive = {
         enabled = false, -- dims the background color of inactive window
         shade = "dark",
@@ -64,7 +63,17 @@ return function()
           fg = colors.overlay1,
           bg = "NONE",
           style = { "italic" }
-        }
+        },
+        ["@type"] = { fg = colors.teal },
+        ["@number"] = { fg = colors.yellow },
+        ["@variable.rust"] = { fg = colors.lavender },
+        ["@lsp.type.string.rust"] = { fg = colors.rosewater },
+        ["@module"] = { fg = colors.sky, style = {} },
+        ["@lsp.type.struct.rust"] = { fg = colors.teal },
+        ["@lsp.type.enum.rust"] = { fg = colors.sapphire },
+        ["@lsp.type.enumMember.rust"] = { fg = colors.green },
+        -- ["@function"] = { fg = colors.blue },
+        -- ["@function.macro"] = { style = { "bold" } },
       }
     end,
     auto_integrations = true,
@@ -74,9 +83,12 @@ return function()
       nvimtree = true,
       bufferline = true,
       notify = false,
+      telescope = {
+        enabled = false,
+      },
       mini = {
-          enabled = true,
-          indentscope_color = "",
+        enabled = true,
+        indentscope_color = "",
       },
       dropbar = {
         enabled = true,
