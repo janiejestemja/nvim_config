@@ -5,14 +5,14 @@ return function()
         light = "latte",
         dark = "mocha",
     },
-    transparent_background = false, -- disables setting the background color.
+    transparent_background = true, -- disables setting the background color.
     float = {
         transparent = true, -- enable transparent floating windows
         solid = false, -- use solid styling for floating windows, see |winborder|
     },
     term_colors = false, -- sets terminal colors (e.g. `g:terminal_color_0`)
     dim_inactive = {
-        enabled = true, -- dims the background color of inactive window
+        enabled = false, -- dims the background color of inactive window
         shade = "dark",
         percentage = 0.15, -- percentage of the shade to apply to the inactive window
     },
@@ -21,7 +21,7 @@ return function()
     no_underline = false, -- Force no underline
     styles = { -- Handles the styles of general hi groups (see `:h highlight-args`):
         comments = { "italic" }, -- Change the style of comments
-        conditionals = { "italic" },
+        conditionals = {},
         loops = {},
         functions = {},
         keywords = {},
@@ -54,19 +54,35 @@ return function()
         },
     },
     color_overrides = {},
-    custom_highlights = {},
+    custom_highlights = function(colors)
+      return {
+        NormalNC = {
+          bg = "NONE",
+        },
+
+        LspInlayHint = {
+          fg = colors.overlay1,
+          bg = "NONE",
+          style = { "italic" }
+        }
+      }
+    end,
     auto_integrations = true,
     integrations = {
-        cmp = true,
-        gitsigns = true,
-        nvimtree = true,
-        bufferline = true,
-        notify = false,
-        mini = {
-            enabled = true,
-            indentscope_color = "",
-        },
-        -- For more plugins integrations please scroll down (https://github.com/catppuccin/nvim#integrations)
+      cmp = true,
+      gitsigns = true,
+      nvimtree = true,
+      bufferline = true,
+      notify = false,
+      mini = {
+          enabled = true,
+          indentscope_color = "",
+      },
+      dropbar = {
+        enabled = true,
+        color_mode = true, -- enable color for kind's texts, not just kind's icons
+      },
+      -- For more plugins integrations please scroll down (https://github.com/catppuccin/nvim#integrations)
     },
   })
   -- setup must be called before loading

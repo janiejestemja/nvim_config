@@ -28,3 +28,14 @@ rm -fr ~/.local/share/nvim
 rm -fr ~/.local/state/nvim
 rm -fr ~/.cache/nvim
 ```
+
+## In case Ptyxis becomes intransparent...
+...substitute output of:
+```bash
+dconf read /org/gnome/Ptyxis/default-profile-uuid
+```
+into 
+```bash
+dconf write /org/gnome/Ptyxis/Profiles/SUBSTITUTIONTARGET/opacity 0.85
+```
+
