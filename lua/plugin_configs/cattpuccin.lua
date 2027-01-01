@@ -65,6 +65,7 @@ return function()
         },
         ["@type.rust"] = { fg = colors.teal },
         ["@number.rust"] = { fg = colors.yellow },
+        ["@lsp.type.number.rust"] = { fg = colors.yellow },
         ["@variable.rust"] = { fg = colors.lavender },
         ["@string.rust"] = { fg = colors.rosewater },
         ["@lsp.type.string.rust"] = { fg = colors.rosewater },
@@ -73,8 +74,9 @@ return function()
         ["@lsp.type.enum.rust"] = { fg = colors.sapphire },
         ["@lsp.type.enumMember.rust"] = { fg = colors.green },
         ["@punctuation.bracket.rust"] = { fg = colors.mauve },
-        ["@punctuation.delimiter.rust"] = { fg = colors.yellow },
+        ["@punctuation.delimiter.rust"] = { fg = colors.green },
         ["@operator.rust"] = { fg = colors.green },
+        ["@lsp.type.operator.rust"] = { fg = colors.green },
         ["@function.macro.rust"] = { style = { "bold" } },
       }
     end,

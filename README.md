@@ -36,6 +36,6 @@ dconf read /org/gnome/Ptyxis/default-profile-uuid
 ```
 into 
 ```bash
-dconf write /org/gnome/Ptyxis/Profiles/SUBSTITUTIONTARGET/opacity 0.85
+dconf write /org/gnome/Ptyxis/Profiles/SUBSTITUTIONTARGET/opacity 0.75
 ```
 
