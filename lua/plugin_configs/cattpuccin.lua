@@ -19,12 +19,12 @@ return function()
     no_bold = false, -- Force no bold
     no_underline = false, -- Force no underline
     styles = { -- Handles the styles of general hi groups (see `:h highlight-args`):
-        comments = { "italic" }, -- Change the style of comments
+        comments = {}, -- Change the style of comments
         conditionals = {},
         loops = {},
         functions = {},
         keywords = { "bold" },
-        strings = {},
+        strings = { },
         variables = {},
         numbers = {},
         booleans = {},
@@ -58,23 +58,24 @@ return function()
         NormalNC = {
           bg = "NONE",
         },
-
         LspInlayHint = {
           fg = colors.overlay1,
           bg = "NONE",
           style = { "italic" }
         },
-        ["@type"] = { fg = colors.teal },
-        ["@number"] = { fg = colors.yellow },
+        ["@type.rust"] = { fg = colors.teal },
+        ["@number.rust"] = { fg = colors.yellow },
         ["@variable.rust"] = { fg = colors.lavender },
+        ["@string.rust"] = { fg = colors.rosewater },
         ["@lsp.type.string.rust"] = { fg = colors.rosewater },
         ["@module"] = { fg = colors.sky, style = {} },
         ["@lsp.type.struct.rust"] = { fg = colors.teal },
         ["@lsp.type.enum.rust"] = { fg = colors.sapphire },
         ["@lsp.type.enumMember.rust"] = { fg = colors.green },
         ["@punctuation.bracket.rust"] = { fg = colors.mauve },
-        -- ["@function"] = { fg = colors.blue },
-        ["@function.macro"] = { style = { "bold" } },
+        ["@punctuation.delimiter.rust"] = { fg = colors.yellow },
+        ["@operator.rust"] = { fg = colors.green },
+        ["@function.macro.rust"] = { style = { "bold" } },
       }
     end,
     auto_integrations = true,
