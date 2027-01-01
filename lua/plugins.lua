@@ -119,6 +119,49 @@ return {
             return string.format('%s', opts.lower(opts.id))
             -- return string.format('%s·%s', opts.raise(opts.id), opts.lower(opts.ordinal))
           end,
+          groups = {
+            options = {
+              toggle_hidden_on_enter = true -- when you re-enter a hidden group this options re-opens that group so the buffer is visible
+            },
+            items = {
+              {
+                name = "term", -- Mandatory
+                highlight = { underline = true, sp = "green"}, -- Optional
+                priority = 1, -- determines where it will appear relative to other groups (Optional)
+                -- icon = "☯ ", -- Optional
+                matcher = function(buf) -- Mandatory
+                  return vim.bo[vim.fn.bufnr(buf.name)].buftype == "terminal"
+                end,
+              },
+              {
+                name = "docs", -- Mandatory
+                highlight = { underline = true, sp = "blue" }, -- Optional
+                priority = 2, -- determines where it will appear relative to other groups (Optional)
+                matcher = function(buf) -- Mandatory
+                  return buf.name:match("%.md$") or buf.name:match("%.toml$")
+                end,
+              },
+              {
+                name = "code", -- Mandatory
+                highlight = { underline = true, sp = "purple" }, -- Optional
+                priority = 3, -- determines where it will appear relative to other groups (Optional)
+                matcher = function(buf) -- Mandatory
+                  return buf.name:match("%.rs$")
+                end,
+              },
+              {
+                name = "def", -- Mandatory
+                highlight = { underline = true, sp = "teal" }, -- Optional
+                priority = 4, -- determines where it will appear relative to other groups (Optional)
+                matcher = function(buf) -- Mandatory
+                  return vim.bo[vim.fn.bufnr(buf.name)].buftype ~= "terminal"
+                    and not buf.name:match("%.rs$")
+                    and not buf.name:match("%.md$")
+                    and not buf.name:match("%.toml$")
+                end,
+              },
+            }
+          }
         },
       })
     end,
