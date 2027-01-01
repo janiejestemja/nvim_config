@@ -12,7 +12,7 @@ require('lualine').setup({
     ignore_focus = {},
     always_divide_middle = true,
     always_show_tabline = true,
-    globalstatus = true,
+    globalstatus = false,
     refresh = {
       statusline = 1000,
       tabline = 1000,
@@ -57,15 +57,17 @@ require('lualine').setup({
       }
     },
     lualine_y = {'progress'},
-    lualine_z = {'location'}
+    lualine_z = {'location'},
   },
   inactive_sections = {
     lualine_a = {},
-    lualine_b = {},
-    lualine_c = {'filename'},
-    lualine_x = {'location'},
-    lualine_y = {},
-    lualine_z = {}
+    lualine_b = {
+      {'filename', file_status = true, path = 1 }
+    },
+    lualine_c = {},
+    lualine_x = {'encoding', 'fileformat', 'filetype'},
+    lualine_y = {'location'},
+    lualine_z = {},
   },
   tabline = {},
   winbar = {},
