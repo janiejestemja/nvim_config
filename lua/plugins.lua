@@ -130,12 +130,12 @@ return {
                 priority = 1, -- determines where it will appear relative to other groups (Optional)
                 -- icon = "☯ ", -- Optional
                 matcher = function(buf) -- Mandatory
-                  return vim.bo[vim.fn.bufnr(buf.name)].buftype == "terminal"
+                  return buf.name:match("^term://") ~= nil
                 end,
               },
               {
                 name = "docs", -- Mandatory
-                highlight = { underline = true, sp = "blue" }, -- Optional
+                highlight = { underline = true, sp = "cyan" }, -- Optional
                 priority = 2, -- determines where it will appear relative to other groups (Optional)
                 matcher = function(buf) -- Mandatory
                   return buf.name:match("%.md$") or buf.name:match("%.toml$")
@@ -143,7 +143,7 @@ return {
               },
               {
                 name = "code", -- Mandatory
-                highlight = { underline = true, sp = "purple" }, -- Optional
+                highlight = { underline = true, sp = "magenta" }, -- Optional
                 priority = 3, -- determines where it will appear relative to other groups (Optional)
                 matcher = function(buf) -- Mandatory
                   return buf.name:match("%.rs$")
@@ -151,10 +151,10 @@ return {
               },
               {
                 name = "def", -- Mandatory
-                highlight = { underline = true, sp = "teal" }, -- Optional
+                highlight = { underline = true, sp = "blue" }, -- Optional
                 priority = 4, -- determines where it will appear relative to other groups (Optional)
                 matcher = function(buf) -- Mandatory
-                  return vim.bo[vim.fn.bufnr(buf.name)].buftype ~= "terminal"
+                  return not buf.name:match("^term://") 
                     and not buf.name:match("%.rs$")
                     and not buf.name:match("%.md$")
                     and not buf.name:match("%.toml$")
