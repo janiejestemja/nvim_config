@@ -126,11 +126,11 @@ return {
             items = {
               {
                 name = "term", -- Mandatory
-                highlight = { underline = true, sp = "green"}, -- Optional
+                highlight = { underline = true, sp = "springgreen" }, -- Optional
                 priority = 1, -- determines where it will appear relative to other groups (Optional)
                 -- icon = "☯ ", -- Optional
                 matcher = function(buf) -- Mandatory
-                  return buf.name:match("^term://") ~= nil
+                  return buf.name:match("%bash$")
                 end,
               },
               {
@@ -154,7 +154,7 @@ return {
                 highlight = { underline = true, sp = "blue" }, -- Optional
                 priority = 4, -- determines where it will appear relative to other groups (Optional)
                 matcher = function(buf) -- Mandatory
-                  return not buf.name:match("^term://") 
+                  return not buf.name:match("%bash$")
                     and not buf.name:match("%.rs$")
                     and not buf.name:match("%.md$")
                     and not buf.name:match("%.toml$")
