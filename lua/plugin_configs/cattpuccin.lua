@@ -71,6 +71,7 @@ return function()
         ["@lsp.type.string.rust"] = { fg = colors.rosewater },
         ["@module"] = { fg = colors.sky, style = {} },
         ["@lsp.type.struct.rust"] = { fg = colors.teal },
+        ["@lsp.type.interface.rust"] = { fg = colors.pink },
         ["@lsp.type.enum.rust"] = { fg = colors.sapphire },
         ["@lsp.type.enumMember.rust"] = { fg = colors.green },
         ["@punctuation.bracket.rust"] = { fg = colors.mauve },
